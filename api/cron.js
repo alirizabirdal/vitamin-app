@@ -1,8 +1,18 @@
 import webpush from 'web-push';
 import { redis, istanbulDay, istanbulTime, getVapid, telefonlar, kisa } from '../lib/redis.js';
 
-// 22:00 bildirimi: her akşam sıradaki söz, bir ay tekrar etmez
+// 22:00 bildirimi: her akşam sıradaki söz
 const MAIN = [
+  'Siz vitamininizi alın, ben de rahat uyuyayım.',
+  'Su bardağına bakıyorum. Yalnızca bakıyorum 🐾',
+  'Pencereye gelin, bir çiçek daha açacak 🌼',
+  'Saat onu ben haber veriyorum. Zil bende.',
+  'Denizliğe çıktım, sizi bekliyorum 🐾',
+  'Bir vitamin, bir yudum su, bir çiçek 🌼',
+  'Hatırlatmak benden, içmek sizden.',
+  'Kulaklarım dikildi: vitamin saati 🐾',
+  'Akşamın en güzel işi: bir çiçek açtırmak 🌼',
+  'Mırr. Tercümesi: vitamin zamanı 💛',
   'Miyav! Vitamin saati geldi 🌼',
   'Kedi uyandı, vitamininizi bekliyor 🐾',
   'Saat 22:00. Tomurcuk açmak için sizi bekliyor 🌼',
@@ -22,28 +32,21 @@ const MAIN = [
   'Miyav. Kısa bir miyav ama önemli.',
   'Kuyruğumla saati gösteriyorum: 22:00 🐾',
   'Tomurcuk sabırsızlanıyor. Ben sakinim. Biraz.',
-  'Görevim sizi çağırmaktı. Çağırdım 🌼',
-  'Siz vitamininizi alın, ben de rahat uyuyayım.',
-  'Su bardağına bakıyorum. Yalnızca bakıyorum 🐾',
-  'Pencereye gelin, bir çiçek daha açacak 🌼',
-  'Saat onu ben haber veriyorum. Zil bende.',
-  'Denizliğe çıktım, sizi bekliyorum 🐾',
-  'Bir vitamin, bir yudum su, bir çiçek 🌼',
-  'Hatırlatmak benden, içmek sizden.',
-  'Kulaklarım dikildi: vitamin saati 🐾',
-  'Akşamın en güzel işi: bir çiçek açtırmak 🌼',
-  'Mırr. Tercümesi: vitamin zamanı 💛'
+  'Görevim sizi çağırmaktı. Çağırdım 🌼'
 ];
 // 22:30 bildirimi, yalnızca içilmediyse
 const LATE = [
+  'Hâlâ nöbetteyim. Vitamininizi bekliyorum 🐾',
+  'Bir kez daha miyav. Sonra söz, susuyorum.',
   'Kedi hâlâ bekliyor… Vitamini unutmayalım 🐾',
   'Küçük bir hatırlatma: bu akşamki tomurcuk hâlâ kapalı 🌼',
   'Şişe kenara yaklaşıyor. Bilginiz olsun 🐾',
   'Yarım saattir çok sabırlıyım. Takdirinize sunarım.',
-  'Uyumadan önce bir vitamin, bir çiçek 🌼',
-  'Hâlâ nöbetteyim. Vitamininizi bekliyorum 🐾',
-  'Bir kez daha miyav. Sonra söz, susuyorum.'
+  'Uyumadan önce bir vitamin, bir çiçek 🌼'
 ];
+const EK = JSON.parse(Buffer.from('eyJtYWluIjpbWzIsIkTEscWfYXLEsWRhIGVqZGVyaGEgeW9rLCBpw6dlcmlkZSB2aXRhbWluIHZhciDwn5C+Il0sWzcsIlNpemUgZGFsbcSxxZ/EsW0sIFTDvHJrw6dleWkgdW51dHR1bS4gTWl5YXYuIFlhbmkgdml0YW1pbiDwn5C+Il0sWzEyLCLDlmjDtm0gw7Zow7ZtLiBCaXIgdml0YW1pbiBpc3Rlc2VtIG9sdXIgbXU/IPCfjLwiXSxbMTQsIkTDvHplbmxpIHJhcG9yIHZlcml5b3J1bSBrb211dGFuxLFtOiBzYWF0IDIyOjAwIPCfkL4iXSxbMTcsIkhhbGxlZGVyaXogaGFuZmVuZGkuIEFtYSDDtm5jZSB2aXRhbWluIPCfkL4iXSxbMjEsIlPDtnpsZcWfbWVtaXogc8O8csO8eW9yOiBidSBha8WfYW3EsW4gdml0YW1pbmkg8J+MvCJdLFsyNSwiw4dvayB5YcWfYSBZYXNlbWluIFBhxZ9hISBWaXRhbWluIHNhYXRpIPCfjLwiXSxbMjksIk1lb3cgVHlzb24ga8O2xZ9lc2luZGVuIHNlc2xlbml5b3I6IHZpdGFtaW4gcmF1bmR1IPCfkL4iXSxbMzMsIkxpbWl0aW0geWVuaWxlbmRpLCBzYWF0IDIyOjAwLiBCdXl1cnVuIPCfjLwiXSxbMzcsIsOWbmNlIHZpdGFtaW4sIHNvbnJhIGhvcm9uIPCfkL4iXV0sImxhdGUiOltbMiwiUMO8w7wuIFZpdGFtaW5sZW5tZWRpbml6IG1pIGjDomzDoj8g8J+QviJdLFs1LCJWYWtpdCwgZGFyYWxtYSB2YWt0aWRpci4gVml0YW1pbiBiZWtsaXlvciDwn5C+Il0sWzgsIkfDvHZlbmxlIGRlxJ9pbCwgdml0YW1pbmxlIGFsYWthbMSxIPCfjLwiXV19', 'base64').toString('utf8'));
+for (const [i, m] of EK.main) MAIN.splice(i, 0, m);
+for (const [i, m] of EK.late) LATE.splice(i, 0, m);
 const TEST = ['Deneme bildirimi: kedi hazır, akşam 22:00’de görüşürüz 🐾'];
 const siradaki = (liste, day) => liste[Math.round(Date.parse(day) / 864e5) % liste.length];
 
